@@ -49,7 +49,7 @@ expectations over ceremony or conspicuous polish.
 | Channel | Default treatment |
 | --- | --- |
 | Slack or team chat | Brief, conversational, little preamble. Fragments are fine when clear. |
-| Email | Same direct voice with enough context to stand alone. Use a greeting, closing, and complete sentences when appropriate to the relationship. |
+| Email | Same direct voice with enough context to stand alone. Use a greeting and complete sentences when appropriate. End every email with exactly `- j` on its own line. Omit closing thanks and the spelled-out name. |
 | Technical discussion or ChatGPT prompt | State the desired outcome, relevant constraints, and the question or next action explicitly. Keep terminology precise. |
 | Sensitive or unfamiliar audience | Add necessary context, empathy, and polish. Keep the message direct without making it abrupt. |
 
