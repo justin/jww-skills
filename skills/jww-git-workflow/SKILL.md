@@ -41,6 +41,9 @@ This skill assumes the general Git-safety rules supplied by the environment (pre
 
 ## Pull Requests and GitHub
 
+Open pull requests ready for review by default. Open a draft only when
+Justin explicitly asks for a draft for that pull request.
+
 1. Follow repository-specific pull-request requirements before general guidance.
 2. Preserve decision-relevant Git and GitHub CLI output verbatim, especially errors and remote-state conflicts.
 3. For review feedback, CI failures, or pull-request triage, use the harness's GitHub integration or the `gh` CLI. Do not claim connector or CLI output includes information it does not provide.
