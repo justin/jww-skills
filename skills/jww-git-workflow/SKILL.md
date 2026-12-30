@@ -1,29 +1,50 @@
 ---
 name: jww-git-workflow
-description: Apply Justin's detailed Git and pull-request workflow. Use when planning or performing branches, commits, rebases, history cleanup, pushes, pull requests, or GitHub work. Do not use for read-only Git inspection or when a repository's own workflow documentation already covers the task.
+description: >-
+  Use before changing Git state, publishing work, reviewing pull requests,
+  or resolving CI failures. Covers staging, commits, amendments, rebases,
+  pushes, and branch and worktree cleanup. Skip routine read-only Git
+  inspection.
 ---
 
 # Git Workflow
 
-Follow repository-specific instructions first. Treat them as the source of truth for branch names, remotes, checks, and pull-request conventions. Read them before changing Git state.
+Follow repository conventions for branch names, remotes, commits,
+validation, and pull requests. Apply Justin's defaults where the repository
+leaves a choice. Repository conventions do not grant permission to act.
 
-This skill assumes the general Git-safety rules supplied by the environment (preserve unrelated work, approval before destructive remote changes, verbatim CLI output). What it adds:
+## Authorization
 
-- commit subjects that name delivered behavior, with a body whenever rationale is not evident from the diff (see Commit Workflow)
-- rebase a feature branch onto its base rather than merging the base in
-- apply pull-request feedback by amending the relevant existing commit, not a follow-up commit
-- when a push rewrites a published branch, use `--force-with-lease` and reconcile a stale lease before overwriting
-- pushing a validated branch and opening or updating its PR is a routine step that needs no separate approval; merging, deleting, and other remote mutations still do
+Complete the following actions without asking for separate approval when
+they fall within Justin's request.
+
+- Inspect, fetch, compare, and validate changes.
+- Create a feature branch or worktree for requested implementation.
+- Commit completed work when the task calls for it, explicitly or implicitly.
+- Amend the applicable commit on Justin's feature branch, rebase the branch,
+  and republish it using the safeguards in Updating and Publishing.
+- Push a validated feature branch and open or update its pull request when
+  publication completes the request.
+
+Require Justin's explicit authorization to push directly to the default
+branch, rewrite another contributor's work, merge, delete branches or tags,
+change repository settings, or perform other destructive remote operations.
+Honor approval already given for the same operation and scope.
 
 ## Before Changing Git State
 
-1. Inspect `git status`, the current branch, and relevant repository instructions.
-2. Preserve unrelated changes. Do not discard work or clean history without the required approval. Amend commits only as directed in the commit workflow.
-3. Separate exploratory work from completed implementation. Only stage and commit the latter.
+1. Read the repository instructions. Identify the worktree, current branch
+   or detached HEAD, upstream, and staged, unstaged, and untracked changes.
+2. Preserve unrelated work and pre-existing staging, even in files you edit.
+   Prefer a separate worktree when switching branches or stashing would
+   disturb unrelated work.
+3. Recheck the working tree and index before committing or rewriting history.
+   Investigate unexpected changes as possible concurrent work before acting.
 
 ## Commit Workflow
 
-1. Review the intended diff and stage only files belonging to the completed change.
+1. Stage only the completed change. Exclude exploratory edits and unrelated
+   staged changes from the commit.
 2. Run the validation required by the repository and review the staged diff before committing.
 3. Keep each commit cohesive. When applying feedback to an existing pull request or work in progress, amend the applicable existing commit instead of adding a follow-up commit, unless Justin or repository conventions require separate commits.
 4. Write a capitalized imperative subject that describes the delivered behavior, not the implementation phase or files changed. Omit a trailing period and keep it under about 60 characters. Do not use type or scope prefixes.
@@ -34,19 +55,34 @@ This skill assumes the general Git-safety rules supplied by the environment (pre
 
 ## Updating and Publishing
 
-1. Rebase a feature branch onto its remote base branch rather than merging the base branch into it, unless the repository explicitly requires otherwise.
-2. Before pushing, verify the branch, remote, and exact commits that will be sent.
-3. Push a validated feature branch and create or update its pull request when that completes Justin's request; no separate approval is needed for those routine publication steps. Do not merge, delete branches or tags, change repository settings, or make another destructive remote mutation without explicit approval.
-4. When an amendment rewrites a published branch, force-push only with `--force-with-lease`. If the lease is stale, fetch and compare remote work before deciding how to proceed; preserve equivalent or concurrent work rather than overwriting it.
+Keep history linear. Rebase feature branches onto their remote base. For
+authorized integration, prefer a squash merge unless Justin or the repository
+specifies another linear method. Do not create merge commits.
+
+Before pushing, verify the remote, destination branch, and outgoing commits.
+Use an explicit lease whenever rewriting a published branch.
+
+1. Before amending or rebasing, fetch and inspect the remote branch. Record
+   its tip SHA and account for any remote work missing locally.
+2. Push only the intended branch against that saved SHA. A background
+   fetch can silently advance an implicit lease.
+
+   ```sh
+   git push --force-with-lease="refs/heads/$branch:$expected_sha" \
+     "$remote" "HEAD:refs/heads/$branch"
+   ```
+
+3. If the lease fails, fetch, compare, and reconcile concurrent changes.
+   Retry only after reviewing the new tip, preserving remote work, and
+   validating the result. Never refresh the lease just to make the push pass.
 
 ## Pull Requests and GitHub
 
 Open pull requests ready for review by default. Open a draft only when
 Justin explicitly asks for a draft for that pull request.
 
-1. Follow repository-specific pull-request requirements before general guidance.
-2. Preserve decision-relevant Git and GitHub CLI output verbatim, especially errors and remote-state conflicts.
-3. For review feedback, CI failures, or pull-request triage, use the harness's GitHub integration or the `gh` CLI. Do not claim connector or CLI output includes information it does not provide.
+1. Preserve decision-relevant Git and GitHub CLI output verbatim, especially errors and remote-state conflicts.
+2. For review feedback, CI failures, or pull-request triage, use the harness's GitHub integration or the `gh` CLI. Do not claim connector or CLI output includes information it does not provide.
 
 ## Review and CI Follow-Through
 
